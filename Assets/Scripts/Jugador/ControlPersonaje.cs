@@ -9,8 +9,8 @@ public class UnderwaterSwimController : MonoBehaviour
     public Transform camara;
 
     [Header("Movimiento")]
-    public float velocidadNado = 11f;
-    public float dragAgua = 2.5f;
+    public float velocidadNado = 15f;
+    public float dragAgua = 2f;
     public float dragAngular = 3f;
 
     [Header("Flotabilidad")]

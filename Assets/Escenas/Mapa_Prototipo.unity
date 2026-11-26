@@ -436063,76 +436063,6 @@ Transform:
   m_CorrespondingSourceObject: {fileID: -8679921383154817045, guid: 2fdeb5cac6fd9b7498cadc83ed51369d, type: 3}
   m_PrefabInstance: {fileID: 1481345763}
   m_PrefabAsset: {fileID: 0}
---- !u!1001 &1481375693
-PrefabInstance:
-  m_ObjectHideFlags: 0
-  serializedVersion: 2
-  m_Modification:
-    serializedVersion: 3
-    m_TransformParent: {fileID: 0}
-    m_Modifications:
-    - target: {fileID: -8679921383154817045, guid: 12fb09344be89c848a85ff62ffcba8a2, type: 3}
-      propertyPath: m_LocalScale.x
-      value: 30
-      objectReference: {fileID: 0}
-    - target: {fileID: -8679921383154817045, guid: 12fb09344be89c848a85ff62ffcba8a2, type: 3}
-      propertyPath: m_LocalScale.y
-      value: 30
-      objectReference: {fileID: 0}
-    - target: {fileID: -8679921383154817045, guid: 12fb09344be89c848a85ff62ffcba8a2, type: 3}
-      propertyPath: m_LocalScale.z
-      value: 30
-      objectReference: {fileID: 0}
-    - target: {fileID: -8679921383154817045, guid: 12fb09344be89c848a85ff62ffcba8a2, type: 3}
-      propertyPath: m_LocalPosition.x
-      value: -630.56213
-      objectReference: {fileID: 0}
-    - target: {fileID: -8679921383154817045, guid: 12fb09344be89c848a85ff62ffcba8a2, type: 3}
-      propertyPath: m_LocalPosition.y
-      value: -105.3
-      objectReference: {fileID: 0}
-    - target: {fileID: -8679921383154817045, guid: 12fb09344be89c848a85ff62ffcba8a2, type: 3}
-      propertyPath: m_LocalPosition.z
-      value: -564.67676
-      objectReference: {fileID: 0}
-    - target: {fileID: -8679921383154817045, guid: 12fb09344be89c848a85ff62ffcba8a2, type: 3}
-      propertyPath: m_LocalRotation.w
-      value: 1
-      objectReference: {fileID: 0}
-    - target: {fileID: -8679921383154817045, guid: 12fb09344be89c848a85ff62ffcba8a2, type: 3}
-      propertyPath: m_LocalRotation.x
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: -8679921383154817045, guid: 12fb09344be89c848a85ff62ffcba8a2, type: 3}
-      propertyPath: m_LocalRotation.y
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: -8679921383154817045, guid: 12fb09344be89c848a85ff62ffcba8a2, type: 3}
-      propertyPath: m_LocalRotation.z
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: -8679921383154817045, guid: 12fb09344be89c848a85ff62ffcba8a2, type: 3}
-      propertyPath: m_LocalEulerAnglesHint.x
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: -8679921383154817045, guid: 12fb09344be89c848a85ff62ffcba8a2, type: 3}
-      propertyPath: m_LocalEulerAnglesHint.y
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: -8679921383154817045, guid: 12fb09344be89c848a85ff62ffcba8a2, type: 3}
-      propertyPath: m_LocalEulerAnglesHint.z
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 919132149155446097, guid: 12fb09344be89c848a85ff62ffcba8a2, type: 3}
-      propertyPath: m_Name
-      value: Tortuga
-      objectReference: {fileID: 0}
-    m_RemovedComponents: []
-    m_RemovedGameObjects:
-    - {fileID: 6727007405964328823, guid: 12fb09344be89c848a85ff62ffcba8a2, type: 3}
-    m_AddedGameObjects: []
-    m_AddedComponents: []
-  m_SourcePrefab: {fileID: 100100000, guid: 12fb09344be89c848a85ff62ffcba8a2, type: 3}
 --- !u!1001 &1481776697
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -565544,6 +565474,14 @@ PrefabInstance:
       propertyPath: m_Name
       value: Barco_Completo
       objectReference: {fileID: 0}
+    - target: {fileID: 7016270234437900699, guid: 029ce806266e94249a5e144eb0c615eb, type: 3}
+      propertyPath: 'm_Materials.Array.data[0]'
+      value: 
+      objectReference: {fileID: 2100000, guid: 4421031695912dc408876acf0371f56c, type: 2}
+    - target: {fileID: 7547683521027717429, guid: 029ce806266e94249a5e144eb0c615eb, type: 3}
+      propertyPath: 'm_Materials.Array.data[0]'
+      value: 
+      objectReference: {fileID: 2100000, guid: e1c713716c7ef1041b2bdc7bf0497db7, type: 2}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -631625,7 +631563,6 @@ SceneRoots:
   - {fileID: 259372227}
   - {fileID: 328355518}
   - {fileID: 1831027962}
-  - {fileID: 1481375693}
   - {fileID: 554962860}
   - {fileID: 1613965616}
   - {fileID: 8120655}

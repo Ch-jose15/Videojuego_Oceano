@@ -32,7 +32,7 @@ public class CuboCompra : MonoBehaviour
 
     [Header("Tarjeta de revivir")]
     public Button botonTarjeta;
-    public int[] costesTarjeta = { 10, 20, 40 };
+    public int[] costesTarjeta = { 15, 25, 35 };
 
     [Header("Teclas")]
     public KeyCode teclaCerrar = KeyCode.Escape;
