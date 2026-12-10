@@ -185246,6 +185246,204 @@ Transform:
   m_CorrespondingSourceObject: {fileID: -8679921383154817045, guid: 0a436eb47f49a6a4a95cdd11dd8efc28, type: 3}
   m_PrefabInstance: {fileID: 622170212}
   m_PrefabAsset: {fileID: 0}
+--- !u!1 &622207609
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 622207611}
+  - component: {fileID: 622207610}
+  m_Layer: 0
+  m_Name: GeneradorMonedas
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!114 &622207610
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 622207609}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4894a24923d8b7842837335d5eaab68f, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::GeneradorObjetos
+  prefabs:
+  - {fileID: 4719372761934790923, guid: 22444ba2f42344f4c9fed33a9ca85503, type: 3}
+  cantidad: 20
+  terreno: {fileID: 959694699}
+  superficieAgua: {fileID: 0}
+  margenBordeTerreno: 20
+  alturaMinSobreSuelo: 1.5
+  alturaMaxSobreSuelo: 3
+  margenBajoAgua: 2
+  jugador: {fileID: 0}
+  distanciaMinimaJugador: 5
+  radioLibre: 1.2
+  zonaBase: {fileID: 107201367}
+  distanciaMinimaBase: 10
+  preferenciaProfundidad: 0.7
+  preferenciaLejosDeBase: 0.7
+  apoyarEnSuelo: 0
+  objetosAEvitar:
+  - {fileID: 958280114}
+  - {fileID: 128773611}
+  - {fileID: 188044032}
+  - {fileID: 2048073378}
+  - {fileID: 1533484787}
+  - {fileID: 1297520694}
+  - {fileID: 237247010}
+  - {fileID: 1701456203}
+  - {fileID: 1256881510}
+  - {fileID: 1702089715}
+  - {fileID: 2109864092}
+  - {fileID: 839114218}
+  - {fileID: 1356291139}
+  - {fileID: 835941957}
+  - {fileID: 511478576}
+  - {fileID: 741232955}
+  - {fileID: 260877115}
+  - {fileID: 55001774}
+  - {fileID: 2070160841}
+  - {fileID: 1796455008}
+  - {fileID: 1713070938}
+  - {fileID: 616614898}
+  - {fileID: 783621615}
+  - {fileID: 276274956}
+  - {fileID: 39647599}
+  - {fileID: 1092114203}
+  - {fileID: 1695359757}
+  - {fileID: 1618946628}
+  - {fileID: 659897479}
+  - {fileID: 1986831298}
+  - {fileID: 1724965167}
+  - {fileID: 962053319}
+  - {fileID: 1315168611}
+  - {fileID: 1182456519}
+  - {fileID: 311011882}
+  - {fileID: 159373193}
+  - {fileID: 860322523}
+  - {fileID: 348659179}
+  - {fileID: 858069267}
+  - {fileID: 1753891089}
+  - {fileID: 1011055990}
+  - {fileID: 1074587862}
+  - {fileID: 897433920}
+  - {fileID: 141266647}
+  - {fileID: 1116194465}
+  - {fileID: 727440368}
+  - {fileID: 650341653}
+  - {fileID: 1175557870}
+  - {fileID: 228365625}
+  - {fileID: 1143547796}
+  - {fileID: 691614062}
+  - {fileID: 1919362094}
+  - {fileID: 306931448}
+  - {fileID: 793265833}
+  - {fileID: 1945443844}
+  - {fileID: 594044049}
+  - {fileID: 27755301}
+  - {fileID: 710854654}
+  - {fileID: 1293134805}
+  - {fileID: 1312655876}
+  - {fileID: 1510878089}
+  - {fileID: 1171546052}
+  - {fileID: 801479957}
+  - {fileID: 1510594011}
+  - {fileID: 1729042776}
+  - {fileID: 911971351}
+  - {fileID: 103703267}
+  - {fileID: 589550359}
+  - {fileID: 2096479752}
+  - {fileID: 1566421780}
+  - {fileID: 637560095}
+  - {fileID: 1305627512}
+  - {fileID: 91525042}
+  - {fileID: 1111960637}
+  - {fileID: 344979169}
+  - {fileID: 230210244}
+  - {fileID: 646725406}
+  - {fileID: 141282981}
+  - {fileID: 1022667595}
+  - {fileID: 1940592275}
+  - {fileID: 633434397}
+  - {fileID: 555917631}
+  - {fileID: 159961872}
+  - {fileID: 1333995519}
+  - {fileID: 1975397155}
+  - {fileID: 1732897141}
+  - {fileID: 655112229}
+  - {fileID: 1563223424}
+  - {fileID: 1530477442}
+  - {fileID: 1917208691}
+  - {fileID: 398306550}
+  - {fileID: 803548881}
+  - {fileID: 1477327636}
+  - {fileID: 350103564}
+  - {fileID: 1465776050}
+  - {fileID: 9364048}
+  - {fileID: 1878289696}
+  - {fileID: 921613766}
+  - {fileID: 747594112}
+  - {fileID: 770199467}
+  - {fileID: 665836940}
+  - {fileID: 1139483139}
+  - {fileID: 1523279289}
+  - {fileID: 55653263}
+  - {fileID: 182308787}
+  - {fileID: 815084940}
+  - {fileID: 279526727}
+  - {fileID: 629506081}
+  - {fileID: 667133497}
+  - {fileID: 1999300318}
+  - {fileID: 1310683340}
+  - {fileID: 754304552}
+  - {fileID: 1170390907}
+  - {fileID: 202810184}
+  - {fileID: 1897034571}
+  - {fileID: 1243905882}
+  - {fileID: 777844783}
+  - {fileID: 1447389084}
+  - {fileID: 1083142223}
+  - {fileID: 208473650}
+  - {fileID: 1904290829}
+  - {fileID: 830794503}
+  - {fileID: 1919408419}
+  - {fileID: 1039670568}
+  - {fileID: 1717883964}
+  - {fileID: 2051489014}
+  - {fileID: 630016941}
+  - {fileID: 2002092612}
+  - {fileID: 1375316192}
+  - {fileID: 1923458570}
+  - {fileID: 1398816080}
+  - {fileID: 1905975819}
+  - {fileID: 666933247}
+  - {fileID: 1435405665}
+  - {fileID: 500691439}
+  - {fileID: 1294169587}
+--- !u!4 &622207611
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 622207609}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1001 &622277795
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -631540,6 +631738,7 @@ SceneRoots:
   - {fileID: 107201367}
   - {fileID: 1261210725}
   - {fileID: 1482793748}
+  - {fileID: 622207611}
   - {fileID: 401501970}
   - {fileID: 2100854139}
   - {fileID: 840719594}
