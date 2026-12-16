@@ -33,6 +33,7 @@ Transform:
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 196353769900276940}
+  - {fileID: 8024341534145034729}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!135 &4260580017464545221
@@ -114,6 +115,7 @@ GameObject:
   - component: {fileID: 8973827315967892560}
   - component: {fileID: 983069922282544974}
   - component: {fileID: 8410697741631212499}
+  - component: {fileID: 7259897921338672201}
   m_Layer: 0
   m_Name: Orbe
   m_TagString: Untagged
@@ -129,12 +131,12 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 5525765237965247444}
   serializedVersion: 2
-  m_LocalRotation: {x: -0, y: -0, z: -0.7071068, w: 0.7071068}
+  m_LocalRotation: {x: -0.0064086895, y: 0.98653036, z: -0.1585114, w: -0.039885882}
   m_LocalPosition: {x: 0, y: 0, z: 0}
-  m_LocalScale: {x: 4.099999, y: 4.099999, z: 4.1}
+  m_LocalScale: {x: 4.1, y: 4.1, z: 4.1}
   m_ConstrainProportionsScale: 0
   m_Children: []
-  m_Father: {fileID: 196353769900276940}
+  m_Father: {fileID: 8705454450708314387}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!33 &8973827315967892560
 MeshFilter:
@@ -215,6 +217,18 @@ MeshCollider:
   m_Convex: 0
   m_CookingOptions: 30
   m_Mesh: {fileID: 10210, guid: 0000000000000000e000000000000000, type: 0}
+--- !u!114 &7259897921338672201
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5525765237965247444}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 90d061f6578b90c4ba6294d72866b39c, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Billboard
 --- !u!1001 &351758390033804222
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -289,10 +303,7 @@ PrefabInstance:
       objectReference: {fileID: 2100000, guid: 749fa0c38200b2a41ae1f040e9048f15, type: 2}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
-    m_AddedGameObjects:
-    - targetCorrespondingSourceObject: {fileID: 457155850793686898, guid: 7863fa9719f013044ae1e6991985a0ee, type: 3}
-      insertIndex: -1
-      addedObject: {fileID: 8024341534145034729}
+    m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 7863fa9719f013044ae1e6991985a0ee, type: 3}
 --- !u!4 &196353769900276940 stripped
