@@ -5,6 +5,10 @@ public class CuboVenta : MonoBehaviour
     [Header("Referencias")]
     public InteracciónAgarrar jugador;
 
+    [Header("Precio")]
+    [Tooltip("Parte del valor que paga este puesto: 1 = el 100 %, 0.8 = el 80 %")]
+    [Range(0f, 1f)] public float multiplicadorPrecio = 1f;
+
     [Header("Feedback al vender")]
     public TextoFlotante plantillaTextoVenta;
     public AudioClip sonidoVenta;
@@ -54,6 +58,8 @@ public class CuboVenta : MonoBehaviour
         ValorItem valorItem = objeto.GetComponent<ValorItem>();
         if (valorItem != null) valor = valorItem.valor;
         else Debug.LogWarning("El objeto " + objeto.name + " no tiene el componente ValorItem, se vende por 0.");
+
+        valor = Mathf.RoundToInt(valor * multiplicadorPrecio);
 
         Dinero.Sumar(valor);
         Debug.Log("Vendido " + objeto.name + " por " + valor + ". Dinero total: " + Dinero.Total);
