@@ -1,4 +1,5 @@
 // Estado del jugador en red: enseña la linterna al compañero, sincroniza si está caído, mueve la cámara de espectador, recibe la tarjeta de revivir y lanza el Game Over cuando caen todos.
+using System.Collections.Generic;
 using Unity.Netcode;
 using UnityEngine;
 
@@ -23,6 +24,9 @@ public class EstadoJugadorRed : NetworkBehaviour
 
     private static bool gameOverEnviado = false;
 
+    // Jugadores que están ahora mismo en la red, para no buscarlos por la escena en cada consulta
+    private static readonly List<EstadoJugadorRed> enRed = new List<EstadoJugadorRed>();
+
     private Transform camara;
     private Transform padreCamara;
     private Vector3 posicionCamara;
@@ -31,15 +35,20 @@ public class EstadoJugadorRed : NetworkBehaviour
     private bool espectando = false;
     private bool revivido = false;
     private float proximaComprobacion = 0f;
+    private Linterna linternaPropia;
+    private float proximaBusquedaLinterna = 0f;
 
     /*========================================================================================*/
 
     public bool Revivido { get { return revivido; } }
+    public bool EstaCaido { get { return IsSpawned && caido.Value; } }
 
     /*========================================================================================*/
 
     public override void OnNetworkSpawn()
     {
+        if (!enRed.Contains(this)) enRed.Add(this);
+
         Camera cam = GetComponentInChildren<Camera>(true);
         if (cam != null) camara = cam.transform;
         if (puntoManoIzquierda == null && camara != null) puntoManoIzquierda = camara.Find("PuntoManoIzquierda");
@@ -61,6 +70,8 @@ public class EstadoJugadorRed : NetworkBehaviour
 
     public override void OnNetworkDespawn()
     {
+        enRed.Remove(this);
+
         tieneLinterna.OnValueChanged -= AlCambiarLinterna;
         linternaEncendida.OnValueChanged -= AlCambiarLinterna;
         caido.OnValueChanged -= AlCambiarCaido;
@@ -97,12 +108,29 @@ public class EstadoJugadorRed : NetworkBehaviour
 
     private void PublicarLinterna()
     {
-        Linterna linterna = puntoManoIzquierda != null ? puntoManoIzquierda.GetComponentInChildren<Linterna>() : null;
+        Linterna linterna = LinternaPropia();
         bool tiene = linterna != null;
         bool encendida = tiene && linterna.EstaEncendida();
 
         if (tieneLinterna.Value != tiene) tieneLinterna.Value = tiene;
         if (linternaEncendida.Value != encendida) linternaEncendida.Value = encendida;
+    }
+
+    /*========================================================================================*/
+
+    // Recuerda la linterna de la mano y, mientras no haya, solo la busca unas pocas veces por segundo
+    private Linterna LinternaPropia()
+    {
+        if (puntoManoIzquierda == null) return null;
+
+        if (linternaPropia != null && linternaPropia.gameObject.activeInHierarchy && linternaPropia.transform.IsChildOf(puntoManoIzquierda)) return linternaPropia;
+
+        linternaPropia = null;
+        if (Time.unscaledTime < proximaBusquedaLinterna) return null;
+        proximaBusquedaLinterna = Time.unscaledTime + 0.1f;
+
+        linternaPropia = puntoManoIzquierda.GetComponentInChildren<Linterna>();
+        return linternaPropia;
     }
 
     /*========================================================================================*/
@@ -235,10 +263,9 @@ public class EstadoJugadorRed : NetworkBehaviour
         if (gameOverEnviado || Time.time < proximaComprobacion) return;
         proximaComprobacion = Time.time + 0.5f;
 
-        EstadoJugadorRed[] todos = FindObjectsByType<EstadoJugadorRed>(FindObjectsSortMode.None);
-        if (todos.Length == 0) return;
+        if (enRed.Count == 0) return;
 
-        foreach (EstadoJugadorRed estado in todos)
+        foreach (EstadoJugadorRed estado in enRed)
         {
             if (!estado.IsSpawned || !estado.caido.Value) return;
         }
@@ -272,7 +299,7 @@ public class EstadoJugadorRed : NetworkBehaviour
     public static bool HayCompañero()
     {
         int jugadores = 0;
-        foreach (EstadoJugadorRed estado in FindObjectsByType<EstadoJugadorRed>(FindObjectsSortMode.None))
+        foreach (EstadoJugadorRed estado in enRed)
         {
             if (estado.IsSpawned) jugadores++;
         }
@@ -283,7 +310,7 @@ public class EstadoJugadorRed : NetworkBehaviour
 
     public static EstadoJugadorRed CompañeroCaido()
     {
-        foreach (EstadoJugadorRed estado in FindObjectsByType<EstadoJugadorRed>(FindObjectsSortMode.None))
+        foreach (EstadoJugadorRed estado in enRed)
         {
             if (estado.IsSpawned && !estado.IsOwner && estado.caido.Value) return estado;
         }
@@ -294,7 +321,7 @@ public class EstadoJugadorRed : NetworkBehaviour
 
     private static EstadoJugadorRed CompañeroVivo()
     {
-        foreach (EstadoJugadorRed estado in FindObjectsByType<EstadoJugadorRed>(FindObjectsSortMode.None))
+        foreach (EstadoJugadorRed estado in enRed)
         {
             if (estado.IsSpawned && !estado.IsOwner && !estado.caido.Value) return estado;
         }
@@ -306,6 +333,7 @@ public class EstadoJugadorRed : NetworkBehaviour
     [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
     private static void Reiniciar()
     {
+        enRed.Clear();
         gameOverEnviado = false;
     }
 }

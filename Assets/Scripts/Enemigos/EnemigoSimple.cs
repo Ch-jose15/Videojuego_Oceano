@@ -19,6 +19,10 @@ public class EnemigoSimple : MonoBehaviour
     public float intervaloBuscarJugador = 0.25f;
     public float radioPerderJugador = 8f;
 
+    [Header("Rendimiento")]
+    [Tooltip("Con todos los jugadores más lejos que esto, el enemigo se queda quieto y no gasta física ni red")]
+    public float distanciaPausa = 120f;
+
     [Header("Ataque")]
     public float distanciaAtaque = 1.8f;
     public float dañoPorGolpe = 10f;
@@ -40,6 +44,8 @@ public class EnemigoSimple : MonoBehaviour
     private bool muerto = false;
     private EnemigoRed red;
     private float tiempoProximaBusqueda = 0f;
+    private EstadoJugadorRed estadoJugador;
+    private bool pausado = false;
 
     // Configura el Rigidbody y empieza con la vida llena
     void Awake()
@@ -49,7 +55,14 @@ public class EnemigoSimple : MonoBehaviour
         rb.linearDamping = dragAgua;
 
         red = GetComponent<EnemigoRed>();
-        if (vidaJugador != null) jugador = vidaJugador.transform;
+        if (vidaJugador != null)
+        {
+            jugador = vidaJugador.transform;
+            estadoJugador = vidaJugador.GetComponentInParent<EstadoJugadorRed>();
+        }
+
+        // Reparte las búsquedas para que no caigan todas en el mismo frame
+        tiempoProximaBusqueda = Time.time + Random.Range(0f, intervaloBuscarJugador);
 
         vidaActual = vidaMaxima;
     }
@@ -69,9 +82,9 @@ public class EnemigoSimple : MonoBehaviour
         VidaJugador masCercano = null;
         float mejorDistancia = float.MaxValue;
 
-        foreach (VidaJugador vida in FindObjectsByType<VidaJugador>(FindObjectsSortMode.None))
+        foreach (VidaJugador vida in VidaJugador.Todos)
         {
-            if (EstadoJugadorRed.JugadorCaido(vida)) continue;
+            if (!vida.gameObject.activeInHierarchy || EstadoJugadorRed.JugadorCaido(vida)) continue;
 
             float distancia = Vector3.Distance(transform.position, vida.transform.position);
             if (distancia < mejorDistancia)
@@ -83,6 +96,8 @@ public class EnemigoSimple : MonoBehaviour
 
         vidaJugador = masCercano;
         jugador = masCercano != null ? masCercano.transform : null;
+        estadoJugador = masCercano != null ? masCercano.GetComponentInParent<EstadoJugadorRed>() : null;
+        pausado = jugador != null && !persiguiendo && mejorDistancia > distanciaPausa;
     }
 
     // Hace daño al jugador: en red se lo manda a su dueño, en solitario se lo resta directamente
@@ -127,15 +142,16 @@ public class EnemigoSimple : MonoBehaviour
         if (muerto || !PuedePensar()) return;
         if (!JugadorLocal.EnRed() && (EstadoJuego.MenuAbierto || EstadoJuego.JugadorMuerto)) return;
 
-        if (jugador != null && EstadoJugadorRed.JugadorCaido(vidaJugador))
+        if (jugador != null && estadoJugador != null && estadoJugador.EstaCaido)
         {
             persiguiendo = false;
             jugador = null;
             vidaJugador = null;
+            pausado = false;
         }
 
         if (!persiguiendo || jugador == null) BuscarJugadorCercano();
-        if (jugador == null) return;
+        if (jugador == null || pausado) return;
 
         float distancia = Vector3.Distance(transform.position, jugador.position);
 
@@ -159,7 +175,7 @@ public class EnemigoSimple : MonoBehaviour
     // Mueve al enemigo persiguiendo o deambulando en cada paso de física
     void FixedUpdate()
     {
-        if (muerto || !PuedePensar()) return;
+        if (muerto || pausado || !PuedePensar()) return;
 
         if (persiguiendo && jugador != null) Perseguir();
         else Deambular();

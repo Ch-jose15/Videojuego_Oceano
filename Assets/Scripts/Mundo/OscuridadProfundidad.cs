@@ -12,9 +12,12 @@ public class OscuridadProfundidad : MonoBehaviour
     [Header("Ajustes")]
     [Range(0f, 1f)] public float pesoMaximo = 1f;
     public float suavizado = 2f;
+    [Tooltip("El peso cambia en saltos de 1/pasos: cada cambio obliga a HDRP a recalcular el cielo, y hacerlo en cada frame es muy caro")]
+    public int pasos = 64;
 
     private Volume volumen;
     private InteracciónAgarrar jugador;
+    private float peso;
 
     // Empieza sin oscurecer nada
     void Awake()
@@ -31,6 +34,9 @@ public class OscuridadProfundidad : MonoBehaviour
 
         float profundidad = Mathf.InverseLerp(alturaInicio, alturaFondo, jugador.camara.position.y);
         float destino = Mathf.SmoothStep(0f, 1f, profundidad) * pesoMaximo;
-        volumen.weight = Mathf.Lerp(volumen.weight, destino, 1f - Mathf.Exp(-suavizado * Time.deltaTime));
+        peso = Mathf.Lerp(peso, destino, 1f - Mathf.Exp(-suavizado * Time.deltaTime));
+
+        float escalonado = Mathf.Round(peso * pasos) / Mathf.Max(1, pasos);
+        if (!Mathf.Approximately(volumen.weight, escalonado)) volumen.weight = escalonado;
     }
 }

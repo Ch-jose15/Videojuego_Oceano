@@ -1,5 +1,6 @@
 // Guarda la vida del jugador, la actualiza en su barra y permite recibir daño, curarse, rellenarse y subir el máximo; avisa cuando llega a cero.
 using System;
+using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.UI;
 
@@ -17,6 +18,9 @@ public class VidaJugador : MonoBehaviour
 
     public event Action AlQuedarseSinVida;
 
+    // Todos los jugadores que existen ahora mismo, para que los enemigos no tengan que buscarlos por la escena
+    public static readonly List<VidaJugador> Todos = new List<VidaJugador>();
+
     private float vidaActual;
     private float vidaMaximaInicial;
     private float anchoInicialBarra;
@@ -24,11 +28,26 @@ public class VidaJugador : MonoBehaviour
     // Empieza con la vida llena y guarda los valores iniciales de la barra
     void Awake()
     {
+        Todos.Add(this);
+
         vidaActual = vidaMaxima;
         ActualizarBarra();
 
         vidaMaximaInicial = vidaMaxima;
         if (barraVida != null) anchoInicialBarra = barraVida.sizeDelta.x;
+    }
+
+    // Se borra de la lista de jugadores al destruirse
+    void OnDestroy()
+    {
+        Todos.Remove(this);
+    }
+
+    // Vacía la lista cada vez que se pulsa Play en el editor
+    [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
+    private static void Reiniciar()
+    {
+        Todos.Clear();
     }
 
     // Resta vida al jugador, salvo si es invulnerable o ya está a cero, y avisa si llega a cero
