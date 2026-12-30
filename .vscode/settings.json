@@ -67,5 +67,5 @@
         "*.sln": "*.csproj",
         "*.slnx": "*.csproj"
     },
-    "dotnet.defaultSolution": "Videojuego_Oceano.slnx"
+    "dotnet.defaultSolution": "Juego_Oceano.slnx"
 }

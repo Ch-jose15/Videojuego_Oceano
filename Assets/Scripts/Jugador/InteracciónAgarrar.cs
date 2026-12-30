@@ -23,6 +23,9 @@ public class InteracciónAgarrar : MonoBehaviour
     private Color colorOriginalObjetivo;
     private VidaJugador vidaJugador;
 
+    // Objeto interactuable que se está mirando y se puede usar (lo lee AvisoInteraccion)
+    public IInteractuable InteractuableMirado { get; private set; }
+
     /*========================================================================================*/
 
     void Awake()
@@ -38,6 +41,8 @@ public class InteracciónAgarrar : MonoBehaviour
 
         Collider mirado = ColliderMirado();
         PlantaCurativa planta = mirado != null ? mirado.GetComponentInParent<PlantaCurativa>() : null;
+        IInteractuable interactuable = mirado != null ? mirado.GetComponentInParent<IInteractuable>() : null;
+        InteractuableMirado = interactuable != null && interactuable.PuedeInteractuar() ? interactuable : null;
 
         if (objetoAgarrado == null) ActualizarObjetivoResaltado(mirado);
         else QuitarResaltadoActual();
@@ -47,6 +52,10 @@ public class InteracciónAgarrar : MonoBehaviour
             if (planta != null)
             {
                 planta.Usar(vidaJugador);
+            }
+            else if (InteractuableMirado != null)
+            {
+                InteractuableMirado.Interactuar(this);
             }
             else if (objetoAgarrado == null)
             {
