@@ -29,6 +29,9 @@ public class Proyectil : MonoBehaviour
         BarrilExplosivo barril = choque.collider.GetComponentInParent<BarrilExplosivo>();
         if (barril != null && daño > 0f) barril.Disparo();
 
+        OrcaJefaRed jefa = choque.collider.GetComponentInParent<OrcaJefaRed>();
+        if (jefa != null) jefa.MostrarInmune(transform.position, daño > 0f);
+
         Destroy(gameObject);
     }
 }

@@ -10,6 +10,8 @@ public class DisparoJugador : MonoBehaviour
 
     [Header("Estado")]
     public bool disparoDesbloqueado = false;
+    [Tooltip("Lo activa ArtefactoRed: mientras se lleva el artefacto, el disparo normal no funciona")]
+    public bool sustituido = false;
 
     [Header("Ajustes del disparo")]
     public float velocidadProyectil = 25f;
@@ -42,7 +44,7 @@ public class DisparoJugador : MonoBehaviour
     // Dispara al pulsar el clic izquierdo cuando está permitido y la mano derecha está libre
     void Update()
     {
-        if (!disparoDesbloqueado) return;
+        if (!disparoDesbloqueado || sustituido) return;
 
         if (EstadoJuego.ControlesBloqueados || EstadoJuego.RatonLibre || EstadoJuego.JugadorEnZonaCompra) return;
 
